@@ -14,7 +14,7 @@
    Joins those printed pages into Inbox/<slug>/check-N.jpg, large, to compare facts with. pdf12 = PDF page 12.
 4. python prepare_book.py design <slug>
    Copies templates/design-kit/ into the book's design/ folder: the starting point of session 2."""
-import json, os, re, shutil, subprocess, sys, unicodedata
+import hashlib, json, os, re, shutil, subprocess, sys, unicodedata, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -26,7 +26,28 @@ HERE = Path(__file__).resolve().parent
 # The folder that holds Inbox/ and Memory/: the vault around the scripts, or (scripts in a plugin) the folder they are run from.
 ROOT = HERE.parents[1] if (HERE.parents[1] / "Memory").is_dir() else Path.cwd()
 TESSERACT = shutil.which("tesseract") or r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-ARABIC = Path(__file__).with_name("tessdata")  # ara.traineddata: the installed Tesseract has English only
+ARABIC = Path.home() / ".cache/book-summary/tessdata"  # ara.traineddata: the installed Tesseract has English only
+ARABIC_URL = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/9ddc24e750eec0994223a9edc3fcb434a2244f3b/ara.traineddata"
+ARABIC_SHA = "ab9d157d8e38ca00e7e39c7d5363a5239e053f5b0dbdb3167dde9d8124335896"
+
+
+def arabic_data():
+    """Fetches Tesseract's Arabic data once (12 MB, Apache 2.0) and keeps it only if it is exactly the known file."""
+    to = ARABIC / "ara.traineddata"
+    if to.exists():
+        return
+    print("Fetching the Arabic data for Tesseract, once (12 MB, from github.com/tesseract-ocr/tessdata_best) ...", flush=True)
+    try:
+        with urllib.request.urlopen(ARABIC_URL, timeout=60) as r:
+            got = r.read()
+    except OSError as e:
+        sys.exit(f"Could not fetch it ({e}). Go online and run this again, or save {ARABIC_URL} as {to}")
+    if hashlib.sha256(got).hexdigest() != ARABIC_SHA:
+        sys.exit("The fetched Arabic data is not the expected file, so it was not kept. Run this again.")
+    ARABIC.mkdir(parents=True, exist_ok=True)
+    part = to.with_suffix(".part")
+    part.write_bytes(got)
+    part.replace(to)
 WORKERS = max(1, (os.cpu_count() or 2) // 2)
 
 
@@ -281,6 +302,8 @@ def scan(pdf, slug, lang="ar", how=""):
     for f in ("text", "sheets"):
         (work / f).mkdir(parents=True, exist_ok=True)
     info_of(slug, pdf=str(pdf), pages=total, lang=lang)
+    if lang == "ar":
+        arabic_data()
     with ProcessPoolExecutor(WORKERS) as ex:
         rows = list(ex.map(read_page, [(str(pdf), n, lang, work) for n in range(1, total + 1)]))
         # One crop for all pages, widened for a page whose ink goes beyond it, so nothing is cut off.

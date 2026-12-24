@@ -14,7 +14,7 @@
 <a href="#help-test-it"><b>Help test it</b></a>
 </p>
 
-A plugin for **Claude Code**. Give it a book, and it writes and designs a study summary that teaches the book to someone who has never opened it. It explains in full sentences, in **your** voice, and every book gets a look of its own.
+A **Claude Code skill and plugin that summarizes a whole book**: PDF, EPUB or scanned, in English or Arabic. It writes and designs a study summary that teaches the book to someone who has never opened it. It explains in full sentences, in **your** voice, and every book gets a look of its own.
 
 ```
 Summarize this book: C:/books/my-book.pdf
@@ -86,7 +86,7 @@ Real pages from a finished summary of *As a Man Thinketh* by James Allen (public
 | Python 3.11 or later | `pip install markdown numpy pillow playwright pymupdf pypdf` | always |
 | `frontend-design` skill | `/plugin install frontend-design@claude-plugins-official` | for the design |
 | `impeccable` skill | `npx impeccable install`, and choose the global install | for the design; without it one design check is left out |
-| Tesseract OCR | [download for Windows](https://github.com/UB-Mannheim/tesseract/wiki); the Arabic data comes with the plugin | for scanned books |
+| Tesseract OCR | [download for Windows](https://github.com/UB-Mannheim/tesseract/wiki); for Arabic books the plugin fetches the Arabic data itself, once (12 MB) | for scanned books |
 
 ## Your first book
 
@@ -104,7 +104,7 @@ Real pages from a finished summary of *As a Man Thinketh* by James Allen (public
 > [!IMPORTANT]
 > Use it on books you own, for your own study. Do not publish summaries of books under copyright without permission.
 
-- **Privacy.** The files stay on your computer and nothing is published. Claude reads the pages, as with any file you give it. The only other thing fetched is the book's two fonts, from Google Fonts.
+- **Privacy.** The files stay on your computer and nothing is published. Claude reads the pages, as with any file you give it. Two things are fetched: the book's two fonts, from Google Fonts, and once the Arabic reading data, from Tesseract's own GitHub page. Nothing of the book is sent there.
 - **It uses a lot.** A whole book means long sessions and four agents, so expect it to take a good part of a usage limit.
 - **Tried on** six Arabic books on psychology and self-help and one short English e-book. Novels, history, textbooks and recipes are planned for, but not tried.
 - **Very short books** (under about 10,000 words) easily go over the limit of half their length, and then have to be shortened before the last check lets them pass.
@@ -124,4 +124,5 @@ MIT, see [`LICENSE`](LICENSE). It includes work of others, each with its own lic
 
 - `skills/arabic-ready`: MIT, jubyuhanna-create
 - `skills/diagram-design`: MIT, Cathryn Lavery
-- `ara.traineddata` in `skills/summarize-book/scripts/tessdata`: Apache 2.0, unchanged from [tesseract-ocr/tessdata_best](https://github.com/tesseract-ocr/tessdata_best)
+
+For Arabic books it fetches `ara.traineddata` from [tesseract-ocr/tessdata_best](https://github.com/tesseract-ocr/tessdata_best) (Apache 2.0). That file is not part of this repository.

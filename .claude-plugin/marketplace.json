@@ -10,7 +10,7 @@
     {
       "name": "book-summary",
       "source": "./",
-      "description": "Turns a whole book into an illustrated study summary with worksheets, written in your own voice from a sample you give once, and tested by an unbiased review and an exam."
+      "description": "Skill to summarize a whole book (PDF, EPUB or scanned, English or Arabic) into an illustrated study summary with worksheets, in your own voice, tested by an unbiased review and an exam."
     }
   ]
 }

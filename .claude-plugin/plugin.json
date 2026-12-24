@@ -1,7 +1,7 @@
 {
   "name": "book-summary",
-  "version": "1.0.0",
-  "description": "Turns a whole book into an illustrated study summary with worksheets, written in your own voice from a sample you give once, and tested by an unbiased review and an exam.",
+  "version": "1.0.1",
+  "description": "Skill to summarize a whole book (PDF, EPUB or scanned, English or Arabic) into an illustrated study summary with worksheets, in your own voice, tested by an unbiased review and an exam.",
   "author": {
     "name": "anashemat-source",
     "url": "https://github.com/anashemat-source"
@@ -10,11 +10,15 @@
   "repository": "https://github.com/anashemat-source/book-summary",
   "license": "MIT",
   "keywords": [
-    "books",
-    "summary",
-    "study",
+    "book-summary",
+    "summarize-book",
+    "book-summarizer",
+    "summarizer",
+    "study-notes",
     "worksheets",
     "arabic",
-    "pdf"
+    "pdf",
+    "epub",
+    "reading"
   ]
 }
