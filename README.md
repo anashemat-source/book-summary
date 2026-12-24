@@ -14,7 +14,7 @@
 <a href="#help-test-it"><b>Help test it</b></a>
 </p>
 
-A **Claude Code skill and plugin that summarizes a whole book**: PDF, EPUB or scanned, in English or Arabic. It writes and designs a study summary that teaches the book to someone who has never opened it. It explains in full sentences, in **your** voice, and every book gets a look of its own.
+A **Claude Code skill and plugin that summarizes a whole book**: PDF, EPUB or scanned, in English or Arabic. It writes and designs a study summary that teaches the book to someone who has never opened it. It explains in full sentences, in **your** voice, and every book gets a look of its own. The plugin is called **molakhas-book-summary**: *molakhas* (ملخص) is Arabic for “summary”.
 
 ```
 Summarize this book: C:/books/my-book.pdf
@@ -75,7 +75,7 @@ Real pages from a finished summary of *As a Man Thinketh* by James Allen (public
 
 ```
 /plugin marketplace add anashemat-source/book-summary
-/plugin install book-summary@anashemat-source
+/plugin install molakhas-book-summary@anashemat-source
 ```
 
 **2. Get what it needs.**

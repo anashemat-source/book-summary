@@ -8,9 +8,12 @@
   },
   "plugins": [
     {
-      "name": "book-summary",
+      "name": "molakhas-book-summary",
       "source": "./",
       "description": "Skill to summarize a whole book (PDF, EPUB or scanned, English or Arabic) into an illustrated study summary with worksheets, in your own voice, tested by an unbiased review and an exam."
     }
-  ]
+  ],
+  "renames": {
+    "book-summary": "molakhas-book-summary"
+  }
 }

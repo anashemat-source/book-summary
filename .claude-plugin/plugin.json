@@ -1,6 +1,7 @@
 {
-  "name": "book-summary",
-  "version": "1.0.1",
+  "name": "molakhas-book-summary",
+  "displayName": "Molakhas: book summary",
+  "version": "1.1.0",
   "description": "Skill to summarize a whole book (PDF, EPUB or scanned, English or Arabic) into an illustrated study summary with worksheets, in your own voice, tested by an unbiased review and an exam.",
   "author": {
     "name": "anashemat-source",
