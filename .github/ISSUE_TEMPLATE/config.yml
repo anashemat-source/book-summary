@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A question
+    url: https://github.com/anashemat-source/book-summary/discussions
+    about: Ask how something works, or show how you use it.

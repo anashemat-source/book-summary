@@ -1,0 +1,11 @@
+name: An idea
+description: Something that would make the summaries better or easier to make.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be better, and for whom?
+      description: An example from a real book helps most.
+    validations:
+      required: true

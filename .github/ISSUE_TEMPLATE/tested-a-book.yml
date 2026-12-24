@@ -1,0 +1,64 @@
+name: I tested a book
+description: You tried one book. Tell us how it went, good or bad.
+title: "Tested: "
+labels: ["tested a book"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. Five minutes is enough, and a book you stopped halfway counts too.
+        **Please do not attach** the book, its pages, a summary of a book under copyright, or your writing sample. Everyone can read this page.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of book was it?
+      options:
+        - Self-help or psychology
+        - Textbook
+        - History or biography
+        - Novel or stories
+        - How-to, recipes or reference
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: book
+    attributes:
+      label: Language, pages and file type
+      placeholder: English, about 240 pages, scanned PDF
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did you get?
+      options:
+        - Installing it
+        - The writing sample (your voice)
+        - The first section
+        - The whole text (end of workflow 1)
+        - The finished book (end of workflow 2)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was the first thing that went wrong?
+      description: What you did, what you expected, what happened. If nothing went wrong, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: What was good, and would you study from this summary?
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11, Python 3.13, Claude Code 2.1
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Thanks
+      options:
+        - label: You may name me as a tester in the README.

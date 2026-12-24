@@ -10,7 +10,8 @@
 <a href="#what-comes-out"><b>What comes out</b></a> &nbsp;·&nbsp;
 <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
 <a href="#your-first-book"><b>Your first book</b></a> &nbsp;·&nbsp;
-<a href="#good-to-know"><b>Good to know</b></a>
+<a href="#good-to-know"><b>Good to know</b></a> &nbsp;·&nbsp;
+<a href="#help-test-it"><b>Help test it</b></a>
 </p>
 
 A plugin for **Claude Code**. Give it a book, and it writes and designs a study summary that teaches the book to someone who has never opened it. It explains in full sentences, in **your** voice, and every book gets a look of its own.
@@ -108,6 +109,14 @@ Real pages from a finished summary of *As a Man Thinketh* by James Allen (public
 - **Tried on** six Arabic books on psychology and self-help and one short English e-book. Novels, history, textbooks and recipes are planned for, but not tried.
 - **Very short books** (under about 10,000 words) easily go over the limit of half their length, and then have to be shortened before the last check lets them pass.
 - **The exam** is taken by an AI with the text open. It shows what the summary contains, not what a person will remember.
+
+## Help test it
+
+**Try one book you own, and tell us the first thing that went wrong.** Novels, history, textbooks and long English books are the ones nobody has tried yet.
+
+- [**I tested a book**](https://github.com/anashemat-source/book-summary/issues/new?template=tested-a-book.yml): a short form, five minutes
+- [**Ask a question**](https://github.com/anashemat-source/book-summary/discussions)
+- [**How to help**](CONTRIBUTING.md): what to try, and how to change something
 
 ## Licence
 
