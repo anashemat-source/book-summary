@@ -1,0 +1,20 @@
+{
+  "name": "book-summary",
+  "version": "1.0.0",
+  "description": "Turns a whole book into an illustrated study summary with worksheets, written in your own voice from a sample you give once, and tested by an unbiased review and an exam.",
+  "author": {
+    "name": "anashemat-source",
+    "url": "https://github.com/anashemat-source"
+  },
+  "homepage": "https://github.com/anashemat-source/book-summary",
+  "repository": "https://github.com/anashemat-source/book-summary",
+  "license": "MIT",
+  "keywords": [
+    "books",
+    "summary",
+    "study",
+    "worksheets",
+    "arabic",
+    "pdf"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "anashemat-source",
+  "owner": {
+    "name": "anashemat-source"
+  },
+  "metadata": {
+    "description": "Study summaries of whole books"
+  },
+  "plugins": [
+    {
+      "name": "book-summary",
+      "source": "./",
+      "description": "Turns a whole book into an illustrated study summary with worksheets, written in your own voice from a sample you give once, and tested by an unbiased review and an exam."
+    }
+  ]
+}

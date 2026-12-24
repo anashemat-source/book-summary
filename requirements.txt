@@ -1,0 +1,6 @@
+markdown
+numpy
+pillow
+playwright
+pymupdf
+pypdf

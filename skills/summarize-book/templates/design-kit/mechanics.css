@@ -1,0 +1,121 @@
+/* What every book needs to work: reading column, phone, worksheets, paper. Tested, so leave it as it is.
+   No colours and no fonts here: a book's look goes in style.css, which loads after this file and wins.
+   The HTML is read on a PC or a phone; the PDF is printed at home. .screen = never on paper, .paper = only on paper. */
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:18px;line-height:1.95;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,button:focus-visible,[contenteditable]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1.2em}
+li{margin-bottom:.4em}
+.paper{display:none}
+
+/* contents */
+.toc{max-width:860px;margin:0 auto 110px;padding-inline:20px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc li a{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;min-height:48px;padding-block:8px;text-decoration:none}
+.toc li a:hover .tt{text-decoration:underline}
+.toc .pg{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.toc .key{font-size:16px}
+.pg,.page,.bk{font-size:15px;font-weight:400;white-space:nowrap}
+.bk{padding:.1em .6em}
+.sp{min-width:2.3em;text-align:center;font-weight:700;font-size:1.15em}
+#resume{display:inline-block;min-height:44px;padding-block:8px;font-weight:700}
+#resume[hidden]{display:none}
+
+/* reading column */
+.lead{max-width:640px;margin:80px auto;padding-inline:20px}
+.ch{margin-bottom:110px}
+.open .in,.plain{max-width:640px;margin-inline:auto;padding-inline:20px}
+.law p{margin:0}
+.body{max-width:640px;margin-inline:auto;padding-inline:20px}
+.body h3{margin:2em 0 .5em;line-height:1.6}
+.body h3 .page{margin-inline-start:8px}
+blockquote{margin:1.6em 0;padding:16px 20px;border:2px solid}
+blockquote p{margin:0}
+/* every kind of box has its own border, so it is still clear when printed in black and white */
+.say{margin:1.8em 0;padding:20px 24px;border:1.5px solid}
+.say>b{display:block;margin-bottom:6px}
+.say p:last-child,.say ol:last-child,.say ul:last-child{margin-bottom:0}
+.say.rule{border-width:3px}
+.say.study{border:5px double}
+.say.recall{border:3px dashed}
+.say.warn{border:2px dotted;font-size:17px}
+.tbl{overflow-x:auto;margin:1.5em 0}
+table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.75}
+th,td{padding:9px 10px;text-align:start;vertical-align:top;border-bottom:1px solid}
+figure{margin:2.6em 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;margin-top:12px}
+.end{padding:30px 20px 90px;text-align:center}
+.totoc{position:fixed;bottom:14px;inset-inline-end:14px;z-index:2;display:flex;align-items:center;min-height:46px;padding:0 20px;font-size:15px;font-weight:700;text-decoration:none}
+.totoc[hidden]{display:none}
+
+/* worksheets: script.js lets the reader type in .write and in empty table cells.
+   The ruled line sits in the middle of its tile: at the edge, printing leaves a faint second line. */
+.sheet{padding:34px clamp(18px,4vw,40px) 36px;margin-top:3.4em}
+.sheet h3{margin-top:0}
+.sheet p{margin-bottom:.5em}
+.sheet th,.sheet td{border:1px solid}
+.sheet td:empty{height:44px}
+.fill{min-height:28px;min-width:3em}
+.fill,.write{white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.write{min-height:116px;margin:4px 0 22px;padding:0 10px;line-height:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='38'%3E%3Cpath d='M0 19h40' stroke='%23000' stroke-opacity='.4'/%3E%3C/svg%3E") 0 15px/40px 38px}
+.kept{font-size:15px;margin:14px 0 0}
+.solo{padding-top:20px}
+
+@media(max-width:640px){
+.toc .bk{display:none}
+.tbl table:has(th:nth-child(4)){min-width:540px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@page{size:A4;margin:15mm 16mm}
+@page{@bottom-center{content:counter(page);font-size:10pt;font-weight:700}}
+@page cover{@bottom-center{content:none}}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.screen,.totoc,#resume,.kept{display:none!important}
+.paper{display:revert}
+body{font-size:11.5pt;line-height:1.68;overflow:visible}
+p{orphans:3;widows:3;margin-bottom:.7em}
+/* the cover stays inside the margins: a home printer cuts whatever runs to the paper's edge */
+.cover{page:cover;min-height:0;height:262mm;break-after:page;overflow:hidden}
+.lead{margin:0 0 6mm;max-width:none;padding:0}
+.toc{max-width:none;margin:0;padding:0}
+.toc li a{min-height:0;padding-block:.6mm;font-size:11pt}
+.toc .key{font-size:10.5pt;margin-bottom:2mm}
+.pg,.page,.bk,figcaption{font-size:10.2pt}
+.ch{margin:0;break-before:page}
+.open .in,.plain,.body{max-width:none;padding-inline:0}
+.body h3{font-size:15pt;margin:1.1em 0 .35em}
+h3,.say>b,p:has(+.tbl),p:has(+ul),p:has(+ol),p:has(+figure),p:has(+.write){break-after:avoid}
+tr,figure,.say,blockquote,li,h3{break-inside:avoid}
+/* no table leaves one row alone at the foot or the top of a page */
+tbody tr:nth-child(-n+2),tbody tr:nth-last-child(2){break-after:avoid}
+/* room above a title, or its hamza or dots are cut off and print at the foot of the page before */
+.open,.toc h2,.plain h2{padding-top:2.4mm}
+/* top: a box that starts a page would print its upper edge at the foot of the page before */
+.say{margin:3.6mm 0;padding:3.2mm 5.5mm;position:relative;top:.6mm}
+.say.warn{font-size:11pt}
+.tbl{overflow:visible}
+table{font-size:10.5pt;line-height:1.55}
+thead{display:table-header-group}
+th,td{padding:1.6mm 2.4mm}
+figure{margin:6mm 0}
+figure svg{width:auto;max-width:135mm;max-height:115mm;margin-inline:auto}
+.end{padding:4mm 0 0;break-before:avoid}
+/* the column to write in is the wide one, when the other holds only labels */
+.sheet tr:has(> td:nth-child(2):last-child:empty, > td:nth-child(2):last-child > .fill) > td:first-child:not(:empty):not(:has(> .fill)) { width: 36%; }
+/* a worksheet is one full page, and its writing space takes all the room that is left */
+.sheet{display:flex;flex-direction:column;min-height:262mm;margin:0;padding:7mm 8mm;break-before:page;font-size:11pt;line-height:1.55}
+.sheet h3{margin:0 0 2mm}
+.sheet p{margin-block:1.2mm}
+.sheet .tbl{margin:2mm 0 4mm}
+.sheet td:empty,.sheet td:has(>.fill:empty){height:9mm}
+.fill{min-height:0}
+.write{min-height:24mm;flex:1 1 24mm;margin:0 0 3mm;break-inside:avoid;break-before:avoid;background-size:40px 30px;background-position:0 11px}
+.solo .sheet:first-of-type{break-before:auto;min-height:225mm}
+}

@@ -1,0 +1,30 @@
+/* The look of this book: everything here is the book's own. Take the values from brief.md, then design freely.
+   Screen (PC and phone) may be rich in colour. Paper stays white: colour in lines, titles and small areas, because it is printed at home.
+   A page that is more than about a third dark, or colour that runs to the paper's edge, is reported by check_book.py. */
+:root{--ink:#000;--paper:#fff;--accent:#000;--soft:#fff;--text:sans-serif;--display:serif}
+body{background:var(--paper);color:var(--ink);font-family:var(--text),Tahoma,sans-serif}
+h1,h2,.sheet h3{font-family:var(--display),var(--text),serif;line-height:1.5}
+.toc li{border-top:1px solid var(--accent)}
+.bk{background:var(--soft)}
+.sp,li::marker{color:var(--accent)}
+.toc h2,.plain h2{font-size:52px}
+.sheet h3{font-size:34px}
+.totoc{background:var(--accent);color:var(--paper)}
+.law{font-size:clamp(20px,2.2vw,25px);line-height:1.9}
+.cover h1{font-size:clamp(54px,min(11.5vw,20svh),168px);line-height:1.35}
+
+@media screen{
+.cover{min-height:100svh;display:grid;align-content:center;padding:7vh max(7vw,20px);background:var(--accent);color:var(--paper)}
+.open{padding-block:54px 40px;margin-bottom:56px;background:var(--accent);color:var(--paper)}
+.open h2{font-size:clamp(42px,6vw,74px)}
+.open .bk{background:none}
+.sheet{background:var(--soft)}
+}
+@media print{
+.cover{display:grid;align-content:center;background:var(--accent);color:var(--paper);padding:14mm}  /* full colour on paper too */
+.cover h1{font-size:70pt}
+.toc h2,.plain h2,.open h2{font-size:30pt}
+.open{border-block:1mm solid var(--accent);padding:3mm 0 4mm;margin-bottom:7mm}
+.law{font-size:13.5pt;line-height:1.75}
+.sheet h3{font-size:22pt}
+}
